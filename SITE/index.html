@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Produtos XP</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/xp.css">
+
+  <style>
+
+    body {
+      margin: 0;
+      padding: 30px;
+      min-height: 100vh;
+
+      background: black
+        url("https://media1.tenor.com/m/k9R-qgr1r0AAAAAd/bliss-windows-xp.gif")
+        center / contain
+        no-repeat
+        fixed;
+    }
+
+    .window {
+      width: 600px;
+      margin: auto;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    th {
+      text-align: left;
+    }
+
+    .product-image {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      background: rgb(255, 255, 255);
+      border: 1px solid rgb(255, 162, 0);
+    }
+
+    .price {
+      width: 300px;
+    }
+
+    #list {
+      height: 120px;
+      overflow-y: auto;
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<div class="window">
+
+
+  <div class="title-bar">
+
+    <div class="title-bar-text">
+      Cadastro de Produtos
+    </div>
+
+    
+
+  </div>
+
+
+  <div class="window-body">
+
+
+    <h3>Produtos</h3>
+
+    <h4>Escolha os produtos e compare</h4>
+
+
+    <table>
+
+      <tr>
+        <th>Imagem</th>
+        <th>Produto</th>
+        <th>Preço</th>
+      </tr>
+
+
+      <!-- PRODUTO 1 -->
+
+      <tr>
+
+        <td>
+          <img
+            class="product-image"
+            src="https://img1.picmix.com/output/stamp/thumb/9/5/2/1/2831259_a32bd.gif"
+          >
+        </td>
+
+        <td>
+          amor puro encarnado em objeto físico
+        </td>
+
+        <td>
+          <input
+            id="price1"
+            class="price"
+            type="number"
+            min="0"
+            step="0.01"
+          >
+        </td>
+
+      </tr>
+
+
+      <!-- PRODUTO 2 -->
+
+      <tr>
+
+        <td>
+          <img
+            class="product-image"
+            src="https://img1.picmix.com/output/stamp/thumb/7/0/9/7/2737907_89b14.gif"
+          >
+        </td>
+
+        <td>
+          essa coisa
+        </td>
+
+        <td>
+          <input
+            id="price2"
+            class="price"
+            type="number"
+            min="0"
+            step="0.01"
+          >
+        </td>
+
+      </tr>
+
+
+      <!-- PRODUTO 3 -->
+
+      <tr>
+
+        <td>
+          <img
+            class="product-image"
+            src="https://img1.picmix.com/output/stamp/normal/0/6/4/9/2449460_a7f1c.gif"
+          >
+        </td>
+
+        <td>
+          gato skatista giratório
+        </td>
+
+        <td>
+          <input
+            id="price3"
+            class="price"
+            type="number"
+            min="0"
+            step="0.01"
+          >
+        </td>
+
+      </tr>
+
+    </table>
+
+
+    <br>
+
+
+    <button onclick="listarprodutos()">
+      Listar por preço
+    </button>
+
+    <button onclick="limparprodutos()">
+      Limpar
+    </button>
+
+
+    <hr>
+
+
+    <h3>Ordem de preço</h3>
+
+
+    <ol id="list">
+
+      <li>
+        Aguardando produtos...
+      </li>
+
+    </ol>
+
+
+  </div>
+
+</div>
+
+
+<script>
+
+function listarprodutos() {
+
+  var produto1 = "amor puro encarnado em objeto físico";
+  var produto2 = "essa coisa";
+  var produto3 = "gato skatista giratório";
+
+  var preco1 = Number(price1.value);
+  var preco2 = Number(price2.value);
+  var preco3 = Number(price3.value);
+
+  if (preco1 <= 0 || preco2 <= 0 || preco3 <= 0) {
+    return;
+  }
+
+  var lista = [
+    [preco1, produto1],
+    [preco2, produto2],
+    [preco3, produto3]
+  ];
+
+  lista.sort(function(a, b) {
+    return b[0] - a[0];
+  });
+
+  list.innerHTML =
+    "<li>" + lista[0][1] + "</li>" +
+    "<li>" + lista[1][1] + "</li>" +
+    "<li>" + lista[2][1] + "</li>";
+
+}
+
+
+function limparprodutos() {
+
+  price1.value = "";
+  price2.value = "";
+  price3.value = "";
+
+  list.innerHTML =
+    "<li>Aguardando produtos...</li>";
+
+}
+
+</script>
+
+
+</body>
+</html>
